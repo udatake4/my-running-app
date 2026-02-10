@@ -42,23 +42,23 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 col-span-1 md:col-span-2">
           <div className="flex items-center gap-3 mb-4">
             <Trophy className="text-amber-500" size={24} />
-            <h2 className="text-xl font-bold">�ڕW���: {primaryGoal.name}</h2>
+            <h2 className="text-xl font-bold">目標大会: {primaryGoal.name}</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-xs text-slate-500 uppercase font-semibold">���t</p>
+              <p className="text-xs text-slate-500 uppercase font-semibold">日付</p>
               <p className="text-lg font-medium">{primaryGoal.date}</p>
             </div>
             <div>
-              <p className="text-xs text-slate-500 uppercase font-semibold">����</p>
+              <p className="text-xs text-slate-500 uppercase font-semibold">距離</p>
               <p className="text-lg font-medium">{primaryGoal.distance}km</p>
             </div>
             <div>
-              <p className="text-xs text-slate-500 uppercase font-semibold">�ڕW�^�C��</p>
+              <p className="text-xs text-slate-500 uppercase font-semibold">目標タイム</p>
               <p className="text-lg font-bold text-blue-600">{primaryGoal.targetTime}</p>
             </div>
             <div>
-              <p className="text-xs text-slate-500 uppercase font-semibold">�ڕW�y�[�X</p>
+              <p className="text-xs text-slate-500 uppercase font-semibold">目標ペース</p>
               <p className="text-lg font-medium">{targetPace} /km</p>
             </div>
           </div>
@@ -66,14 +66,14 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
 
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500 uppercase">COROS �\���^�C��</span>
+            <span className="text-xs font-bold text-slate-500 uppercase">COROS 予測タイム</span>
             <Activity className="text-emerald-500" size={18} />
           </div>
           <div className="flex items-baseline gap-2">
             <h3 className="text-3xl font-black text-slate-800">{predictionTime}</h3>
-            <span className="text-emerald-600 text-sm font-bold">�� 4:19</span>
+            <span className="text-emerald-600 text-sm font-bold">▲ 4:19</span>
           </div>
-          <p className="text-sm text-slate-500 mt-1">�\���y�[�X: {predictionPace}/km</p>
+          <p className="text-sm text-slate-500 mt-1">予測ペース: {predictionPace}/km</p>
         </div>
       </div>
 
@@ -81,7 +81,7 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
           <h3 className="text-sm font-bold text-slate-500 uppercase mb-4 flex items-center gap-2">
-            <TrendingUp size={16} /> 臒l�y�[�X (T-Pace) ���� (12�T��)
+            <TrendingUp size={16} /> 閾値ペース (T-Pace) 推移 (12週間)
           </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -98,7 +98,7 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
 
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
           <h3 className="text-sm font-bold text-slate-500 uppercase mb-4 flex items-center gap-2">
-            <Activity size={16} /> VO2Max ����
+            <Activity size={16} /> VO2Max 推移
           </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -117,7 +117,7 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
       {/* Charts Row 2 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 col-span-1">
-          <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">�y�[�X�]�[�����z</h3>
+          <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">ペースゾーン分布</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -134,7 +134,7 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
         </div>
 
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 col-span-1">
-          <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">�S�����]�[�����z</h3>
+          <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">心拍数ゾーン分布</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -151,7 +151,7 @@ const Dashboard: React.FC<{ user: any }> = ({ user }) => {
         </div>
 
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 col-span-1">
-          <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">�������s���� (km)</h3>
+          <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">月次走行距離 (km)</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={MONTHLY_MILEAGE}>
@@ -180,7 +180,7 @@ const Schedule: React.FC<{ user: any }> = ({ user }) => {
     return eachDayOfInterval({ start, end });
   }, [currentDate]);
 
-  const daysOfWeek = ['��', '��', '��', '��', '��', '��', '�y'];
+  const daysOfWeek = ['日', '月', '火', '水', '木', '金', '土'];
 
   return (
     <div className="space-y-6">
@@ -188,7 +188,7 @@ const Schedule: React.FC<{ user: any }> = ({ user }) => {
       <div className="bg-blue-600 text-white p-6 rounded-2xl shadow-md">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-2xl font-black">{periodization.phase}</h2>
-          <span className="bg-blue-400/30 px-3 py-1 rounded-full text-xs font-bold">���݂̃t�F�[�Y</span>
+          <span className="bg-blue-400/30 px-3 py-1 rounded-full text-xs font-bold">現在のフェーズ</span>
         </div>
         <p className="text-blue-100">{periodization.description}</p>
       </div>
@@ -199,7 +199,7 @@ const Schedule: React.FC<{ user: any }> = ({ user }) => {
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-bold flex items-center gap-2">
               <Calendar size={20} className="text-slate-400" />
-              �g���[�j���O�J�����_�[
+              トレーニングカレンダー
             </h3>
           </div>
           
@@ -235,28 +235,28 @@ const Schedule: React.FC<{ user: any }> = ({ user }) => {
         {/* Sidebar Info */}
         <div className="space-y-4">
            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-             <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">�R�[�`�̃A�h�o�C�X</h3>
+             <h3 className="text-sm font-bold text-slate-500 uppercase mb-4">コーチのアドバイス</h3>
              <ul className="space-y-3">
                <li className="flex gap-2 text-sm">
                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 flex-shrink-0"></div>
-                 <p className="text-slate-600">���݂͊�b�\�z���ł��B�S�x�@�\�����߂邽�߂ɁA�C�[�W�[�y�[�X�ł̑��s�����𑝂₵�܂��傤�B</p>
+                 <p className="text-slate-600">現在は基礎構築期です。心肺機能を高めるために、イージーペースでの走行距離を増やしましょう。</p>
                </li>
                <li className="flex gap-2 text-sm">
                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 flex-shrink-0"></div>
-                 <p className="text-slate-600">�T�Ɉ�x�̃X�s�[�h���K�iT-Pace�j�Ŗэ׌��ǂ̔��B�𑣂��܂��B</p>
+                 <p className="text-slate-600">週に一度のスピード練習（T-Pace）で毛細血管の発達を促します。</p>
                </li>
                <li className="flex gap-2 text-sm">
                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 flex-shrink-0"></div>
-                 <p className="text-slate-600">�������Ԃ���������m�ۂ��A�I�[�o�[�g���[�j���O��h���ł��������B</p>
+                 <p className="text-slate-600">睡眠時間をしっかり確保し、オーバートレーニングを防いでください。</p>
                </li>
              </ul>
            </div>
 
            <div className="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
-              <h3 className="text-indigo-900 font-bold mb-2">���j���[��ҏW</h3>
-              <p className="text-xs text-indigo-700 mb-4">����̓��t�̗��K���e��ύX������A�����I�t��ݒ�ł��܂��B</p>
+              <h3 className="text-indigo-900 font-bold mb-2">メニューを編集</h3>
+              <p className="text-xs text-indigo-700 mb-4">特定の日付の練習内容を変更したり、ランオフを設定できます。</p>
               <button className="w-full bg-indigo-600 text-white py-2 rounded-xl text-sm font-bold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition">
-                �J�X�^�}�C�Y���J�n
+                カスタマイズを開始
               </button>
            </div>
         </div>
@@ -272,11 +272,11 @@ const RunningData: React.FC = () => {
         <div className="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
           <Database size={32} />
         </div>
-        <h2 className="text-2xl font-bold mb-2">�����j���O�f�[�^�̓���</h2>
-        <p className="text-slate-500 mb-8">COROS�AGarmin�AStrava�Ȃǂ̃f�[�^���A�b�v���[�h�A�܂��̓e�L�X�g�œ\��t���ĉ�͂��܂��B</p>
+        <h2 className="text-2xl font-bold mb-2">ランニングデータの同期</h2>
+        <p className="text-slate-500 mb-8">COROS、Garmin、Stravaなどのデータをアップロード、またはテキストで貼り付けて解析します。</p>
 
         <div className="space-y-4 text-left">
-          <label className="block text-sm font-bold text-slate-700">COROS ���f�[�^�̃y�[�X�g</label>
+          <label className="block text-sm font-bold text-slate-700">COROS 生データのペースト</label>
           <textarea 
             className="w-full h-40 p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm font-mono"
             placeholder='{"activity": "running", "date": "2024-08-20", "duration": 3600, ...}'
@@ -284,11 +284,11 @@ const RunningData: React.FC = () => {
           
           <div className="flex items-center gap-4">
             <div className="flex-1">
-              <label className="block text-sm font-bold text-slate-700 mb-2">�A�N�e�B�r�e�B�摜�A�b�v���[�h</label>
+              <label className="block text-sm font-bold text-slate-700 mb-2">アクティビティ画像アップロード</label>
               <input type="file" className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" />
             </div>
             <button className="bg-blue-600 text-white px-6 py-2 rounded-full font-bold self-end hover:bg-blue-700 transition">
-              ��͎��s
+              解析実行
             </button>
           </div>
         </div>
@@ -311,7 +311,7 @@ const Profile: React.FC<{ user: any; setUser: any }> = ({ user, setUser }) => {
         
         <div className="pt-6 border-t border-slate-100 space-y-4">
           <div>
-            <label className="text-xs font-bold text-slate-400 uppercase">�ő�S����</label>
+            <label className="text-xs font-bold text-slate-400 uppercase">最大心拍数</label>
             <p className="text-lg font-bold">{user.maxHR} bpm</p>
           </div>
           <div>
@@ -322,25 +322,25 @@ const Profile: React.FC<{ user: any; setUser: any }> = ({ user, setUser }) => {
       </div>
 
       <div className="md:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-        <h2 className="text-xl font-bold mb-6">�ڕW�ݒ�ƃv���t�B�[���ҏW</h2>
+        <h2 className="text-xl font-bold mb-6">目標設定とプロフィール編集</h2>
         
         <form className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-sm font-bold text-slate-600">����</label>
+              <label className="text-sm font-bold text-slate-600">氏名</label>
               <input type="text" value={user.name} onChange={(e) => setUser({...user, name: e.target.value})} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-bold text-slate-600">���N����</label>
+              <label className="text-sm font-bold text-slate-600">生年月日</label>
               <input type="date" value={user.birthDate} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-md font-bold text-slate-800">�o�^�ςݑ��</h3>
+              <h3 className="text-md font-bold text-slate-800">登録済み大会</h3>
               <button type="button" className="text-blue-600 flex items-center gap-1 text-sm font-bold">
-                <Plus size={16} /> �ǉ�
+                <Plus size={16} /> 追加
               </button>
             </div>
             
@@ -348,29 +348,29 @@ const Profile: React.FC<{ user: any; setUser: any }> = ({ user, setUser }) => {
               <div key={goal.id} className="p-4 border border-slate-100 rounded-2xl bg-slate-50 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">��</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">大会名</label>
                     <input type="text" value={goal.name} className="w-full p-2 bg-white border border-slate-200 rounded-lg text-sm" />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">���t</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">日付</label>
                     <input type="date" value={goal.date} className="w-full p-2 bg-white border border-slate-200 rounded-lg text-sm" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">���� (km)</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">距離 (km)</label>
                     <input type="number" value={goal.distance} className="w-full p-2 bg-white border border-slate-200 rounded-lg text-sm" />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">�ڕW�^�C��</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">目標タイム</label>
                     <input type="text" value={goal.targetTime} className="w-full p-2 bg-white border border-slate-200 rounded-lg text-sm" />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">�D��x</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">優先度</label>
                     <select value={goal.priority} className="w-full p-2 bg-white border border-slate-200 rounded-lg text-sm">
-                      <option value="A">�{�� (A)</option>
-                      <option value="B">���� (B)</option>
-                      <option value="C">���K (C)</option>
+                      <option value="A">本命 (A)</option>
+                      <option value="B">調整 (B)</option>
+                      <option value="C">練習 (C)</option>
                     </select>
                   </div>
                 </div>
@@ -379,7 +379,7 @@ const Profile: React.FC<{ user: any; setUser: any }> = ({ user, setUser }) => {
           </div>
 
           <button type="submit" className="w-full bg-slate-900 text-white py-3 rounded-2xl font-bold hover:bg-slate-800 transition shadow-xl shadow-slate-200">
-            �ύX��ۑ�
+            変更を保存
           </button>
         </form>
       </div>
@@ -392,10 +392,10 @@ const App: React.FC = () => {
   const [user, setUser] = useState(INITIAL_USER);
 
   const tabs = [
-    { id: 'dashboard', label: '�_�b�V���{�[�h', icon: LayoutDashboard },
-    { id: 'schedule', label: '���K�X�P�W���[��', icon: Calendar },
-    { id: 'data', label: '�����j���O�f�[�^', icon: Database },
-    { id: 'profile', label: '�v���t�B�[��', icon: UserCircle },
+    { id: 'dashboard', label: 'ダッシュボード', icon: LayoutDashboard },
+    { id: 'schedule', label: '練習スケジュール', icon: Calendar },
+    { id: 'data', label: 'ランニングデータ', icon: Database },
+    { id: 'profile', label: 'プロフィール', icon: UserCircle },
   ];
 
   return (
@@ -429,7 +429,7 @@ const App: React.FC = () => {
 
         <div className="mt-auto p-4 bg-slate-900 rounded-2xl text-white">
           <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">Coach Note</p>
-          <p className="text-xs leading-relaxed italic">"�������̐ςݏd�˂��A�S�[���ւ̍ŒZ�����ł��B"</p>
+          <p className="text-xs leading-relaxed italic">"一歩一歩の積み重ねが、ゴールへの最短距離です。"</p>
         </div>
       </aside>
 
@@ -457,8 +457,8 @@ const App: React.FC = () => {
           </h2>
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-              <p className="text-xs font-bold text-slate-400 uppercase">�����̃R���f�B�V����</p>
-              <p className="text-sm font-bold text-emerald-500">�ǍD (Excellent)</p>
+              <p className="text-xs font-bold text-slate-400 uppercase">今日のコンディション</p>
+              <p className="text-sm font-bold text-emerald-500">良好 (Excellent)</p>
             </div>
             <div className="w-10 h-10 bg-slate-200 rounded-full overflow-hidden border-2 border-white shadow-sm">
                <img src="https://picsum.photos/100" alt="profile" />
